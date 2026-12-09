@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnswerAura | AI phone and text assistant for local businesses</title>
+<meta name="description" content="AnswerAura answers your calls, books appointments, and texts back missed callers, around the clock.">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #F6F3EC;
+  --surface: #FFFFFF;
+  --ink: #17262B;
+  --muted: #5B6A6F;
+  --line: #DDD8CC;
+  --accent: #1D6B73;
+  --accent-ink: #FFFFFF;
+  --glow: #F0B866;
+  --soft: #E6F0EE;
+  --warn-bg: #FFF1D6;
+  --warn-ink: #6B4710;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'Figtree', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1A1D; --surface: #162429; --ink: #EAF0EE; --muted: #9DB0B3; --line: #26383D;
+    --accent: #6FC3C9; --accent-ink: #0B1518; --glow: #F0B866; --soft: #17303A;
+    --warn-bg: #3A2D12; --warn-ink: #FFD99A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1A1D; --surface: #162429; --ink: #EAF0EE; --muted: #9DB0B3; --line: #26383D;
+  --accent: #6FC3C9; --accent-ink: #0B1518; --glow: #F0B866; --soft: #17303A;
+  --warn-bg: #3A2D12; --warn-ink: #FFD99A;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.draft { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 16px; font-size: 14px; text-align: center; }
+.wrap { max-width: 920px; margin: 0 auto; padding-inline: 16px; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 16px; }
+.brand { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.brand i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--glow), var(--accent)); box-shadow: 0 0 0 4px var(--soft); }
+nav a { margin-left: 18px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
+nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--glow); padding-bottom: 2px; }
+main { padding-block: 40px 64px; }
+h1 { font: 600 clamp(34px, 6vw, 54px)/1.08 var(--display); letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+h2 { font: 600 clamp(24px, 3.5vw, 30px)/1.2 var(--display); letter-spacing: -0.01em; margin: 40px 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; margin: 24px 0 6px; }
+p, li { max-width: 68ch; }
+.lead { font-size: 19px; color: var(--muted); max-width: 60ch; }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; border: 0; font-size: 16px; font-family: inherit; cursor: pointer; }
+.hero { padding-block: 16px 8px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; padding: 0; list-style: none; margin: 0; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.steps b { display: block; font-family: var(--display); font-size: 20px; margin-bottom: 4px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin: 12px 0 0; }
+.pill-row li { background: var(--soft); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+.say { background: var(--surface); border-left: 4px solid var(--glow); border-radius: 8px; padding: 14px 18px; max-width: 60ch; }
+form.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; max-width: 560px; }
+label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
+input[type=text], input[type=email], input[type=tel] { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 12px; font-size: 16px; font-family: inherit; width: 100%; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--muted); }
+.consent input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--accent); }
+.note { font-size: 14px; color: var(--muted); }
+#formMsg { font-size: 14px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 12px; }
+footer.site { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 14px; }
+footer.site a { margin-right: 16px; }
+.page[hidden] { display: none; }
+.todo { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 2px 6px; font-size: 14px; }
+</style>
+
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#home"><i></i>AnswerAura</a>
+    <nav aria-label="Main">
+      <a href="#home" id="n-home">Home</a>
+      <a href="#privacy" id="n-privacy">Privacy Policy</a>
+      <a href="#sms-terms" id="n-sms-terms">SMS Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <h1>Every call answered. Every lead kept.</h1>
+    <p class="lead">AnswerAura is an AI phone and text assistant for local businesses. It answers your calls, books appointments, captures new leads, and texts back anyone you missed, around the clock.</p>
+    <p><a class="btn" href="#request-demo">Request a demo</a></p>
+    <p class="note">Hear it for yourself: call our demo line at <a href="tel:+19493842082">(949) 384-2082</a>.</p>
+  </div>
+
+  <h2>Who we help</h2>
+  <ul class="steps" id="who-we-help">
+    <li><b>Dental offices</b>Books new-patient visits, confirms and reschedules appointments, and answers questions about hours and insurance using the information your office gives it.</li>
+    <li><b>HVAC companies</b>Picks up after-hours service calls, collects the address and the problem, and books a technician visit on your schedule.</li>
+    <li><b>Salons</b>Books and moves appointments, and answers questions about services, stylists and hours.</li>
+    <li><b>Law offices</b>Answers every call, collects a caller’s basic contact details and reason for calling, and books consultations.</li>
+  </ul>
+  <p class="note">The assistant does not give medical or legal advice, and it does not replace your staff. It handles the first call and passes the details to your team.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>1. We set it up</b>We configure your greeting, services, hours, FAQs and calendar. You do not write any code.</li>
+    <li><b>2. It answers</b>Calls and texts to your business line get a friendly, helpful reply, any hour of the day.</li>
+    <li><b>3. You get the lead</b>Bookings land on your calendar, and every call comes with a summary you can read in seconds.</li>
+  </ol>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>Calls answered and appointments booked on your calendar</li>
+    <li>A text to every missed caller within about a minute</li>
+    <li>Call summaries and a simple dashboard</li>
+    <li>Reminders sent to customers before their appointments</li>
+    <li>Instant opt-out: anyone who replies STOP stops receiving texts</li>
+  </ul>
+
+  <h2>What callers hear</h2>
+  <p class="say">“Thanks for calling. This is the AI assistant for your business. This call may be recorded. How can I help you today?”</p>
+  <p class="note">The assistant always says it is an AI and that the call may be recorded. If a caller asks for a person, or says there is an emergency, it forwards the call to your team or takes a message. It does not give medical, legal or other professional advice.</p>
+
+  <h2 id="request-demo">Request a demo</h2>
+  <p>Tell us a little about your business. We will reach out to set up a short demo.</p>
+  <form class="card" id="demoForm" novalidate>
+    <label>Your name<input type="text" id="f-name" autocomplete="name" required></label>
+    <label>Business name<input type="text" id="f-biz" autocomplete="organization" required></label>
+    <label>Mobile phone<input type="tel" id="f-phone" autocomplete="tel" required></label>
+    <label>Email<input type="email" id="f-email" autocomplete="email" required></label>
+    <label class="consent"><input type="checkbox" id="f-consent" required>
+      <span>By checking this box, I agree to receive text messages from AnswerAura LLC about my demo request and related service updates at the mobile number I provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="#sms-terms">SMS Terms</a> and <a href="#privacy">Privacy Policy</a>.</span>
+    </label>
+    <button class="btn" type="submit">Request my demo</button>
+    <div id="formMsg" hidden></div>
+  </form>
+  <p class="note">The checkbox is never pre-checked, and we only text people who tick it.</p>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="page" id="p-privacy" hidden>
+  <h1>Privacy Policy</h1>
+  <p class="note">Effective date: December 8, 2026</p>
+  <p>AnswerAura LLC (“AnswerAura,” “we,” “us”) provides an AI phone and text assistant for businesses. This policy explains what information we collect, how we use it, and the choices you have.</p>
+
+  <h2>Who this covers</h2>
+  <ul>
+    <li><b>Visitors and prospects</b> who use this website or request a demo.</li>
+    <li><b>Our business customers</b> who use AnswerAura for their phone line.</li>
+    <li><b>Callers and texters</b> who contact one of our customers' businesses while AnswerAura is answering for them.</li>
+  </ul>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li><b>Contact details</b> you give us: name, business name, mobile phone number, email address.</li>
+    <li><b>Call and text information</b> handled for our customers: the caller's phone number, call time and length, recordings, transcripts, summaries, and message contents.</li>
+    <li><b>Appointment details</b> a caller provides, such as name, requested service and preferred time.</li>
+    <li><b>Basic website data</b> such as device type and pages visited.</li>
+  </ul>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To answer calls and texts, book appointments and pass leads to the business the caller contacted.</li>
+    <li>To respond to demo requests and provide support.</li>
+    <li>To keep the service secure, fix problems and improve it.</li>
+    <li>To follow the law.</li>
+  </ul>
+
+  <h2>Text messaging</h2>
+  <p>We send text messages only to people who have agreed to receive them, or who first contacted the business the messages are sent for. You can reply STOP at any time to stop, and HELP for help. <b>We do not share mobile phone numbers or text-message opt-in data and consent with third parties or affiliates for marketing or promotional purposes.</b> See our <a href="#sms-terms">SMS Terms</a>.</p>
+
+  <h2>Who we share information with</h2>
+  <p>We do not sell personal information. We share it only with service providers who help us run the service, under their own privacy and security terms. These include telephone and messaging providers, voice-AI and language-model providers, email delivery providers, calendar providers and hosting providers. We may also share information where the law requires it. For call and text data, the business the caller contacted receives the information.</p>
+
+  <h2>Call recording and AI disclosure</h2>
+  <p>At the start of each call the assistant says that it is an AI and that the call may be recorded. If you do not want to be recorded, tell the assistant and ask for the business to call you back.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep call recordings, transcripts and messages only as long as needed to provide the service, and you can ask us to delete them sooner, unless the law requires us to keep them longer.</p>
+  <p>Two limits apply. Deleting information from our systems cannot recall messages that were already delivered, because our email, text and telephone providers keep their own records under their own policies. And we keep a record that a phone number or email address opted out, even after other information is deleted, so that we keep honoring the opt-out.</p>
+
+  <h2>Your choices and rights</h2>
+  <p>You can ask us to access, correct or delete your personal information, or to stop texting you, by emailing us. California residents have additional rights under California law, including the right to know what we collect and to request deletion. We will not discriminate against you for using these rights.</p>
+
+  <h2>Security</h2>
+  <p>We use reasonable technical and organizational measures to protect information. No system is perfectly secure. AnswerAura is not designed to store protected health information or privileged legal communications, and callers should not share sensitive details like medical or financial account information with the assistant.</p>
+
+  <h2>Changes</h2>
+  <p>We may update this policy. The date at the top shows when it last changed.</p>
+
+  <h2>Contact us</h2>
+  <p>AnswerAura LLC<br>21219 De la Osa Dr., Woodland Hills, CA 91364<br>Email: hello@answeraura.com</p>
+</section>
+
+<!-- ================= SMS TERMS ================= -->
+<section class="page" id="p-sms-terms" hidden>
+  <h1>SMS Terms</h1>
+  <p class="note">Effective date: December 8, 2026</p>
+  <p>These terms apply to text messages sent by or through AnswerAura LLC.</p>
+
+  <h2>Program description</h2>
+  <p>AnswerAura sends text messages for two purposes:</p>
+  <ul>
+    <li><b>To people who request a demo</b> or contact AnswerAura: replies to their request, scheduling and service updates.</li>
+    <li><b>On behalf of our business customers</b> to people who called or texted that business: a reply to a missed call, appointment confirmations and reminders, and answers to questions.</li>
+  </ul>
+
+  <h2>How you agree</h2>
+  <p>You agree to receive texts by checking the consent box on our demo form, or by calling or texting a business that uses AnswerAura and receiving a reply to your own contact. Consent is not a condition of purchasing anything.</p>
+
+  <h2>Message frequency</h2>
+  <p>Message frequency varies depending on your requests and activity.</p>
+
+  <h2>Costs</h2>
+  <p>Message and data rates may apply, according to your mobile plan.</p>
+
+  <h2>Opt out and help</h2>
+  <ul>
+    <li>Reply <b>STOP</b> at any time to stop receiving texts. You will get one confirmation and no more messages after that.</li>
+    <li>Reply <b>START</b> to opt back in.</li>
+    <li>Reply <b>HELP</b> or email us for help.</li>
+  </ul>
+
+  <h2>Carriers</h2>
+  <p>Wireless carriers are not liable for delayed or undelivered messages.</p>
+
+  <h2>Privacy</h2>
+  <p>We do not share mobile phone numbers or text-message opt-in data and consent with third parties or affiliates for marketing or promotional purposes. Read our <a href="#privacy">Privacy Policy</a>.</p>
+
+  <h2>Contact</h2>
+  <p>AnswerAura LLC, 21219 De la Osa Dr., Woodland Hills, CA 91364<br>Email: hello@answeraura.com</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#privacy">Privacy Policy</a><a href="#sms-terms">SMS Terms</a>
+    <p>© AnswerAura LLC · 21219 De la Osa Dr., Woodland Hills, CA 91364</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var pages = ['home', 'privacy', 'sms-terms'];
+  function show() {
+    var h = (location.hash || '#home').replace('#', '');
+    var target = h === 'request-demo' ? 'home' : h;
+    if (pages.indexOf(target) < 0) target = 'home';
+    pages.forEach(function (p) {
+      document.getElementById('p-' + p).hidden = p !== target;
+      var n = document.getElementById('n-' + p);
+      if (p === target) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
+    });
+    if (h === 'request-demo') {
+      var el = document.getElementById('request-demo');
+      if (el) el.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  var ENDPOINT = 'https://formspree.io/f/mwlbvkkp';
+  document.getElementById('demoForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('formMsg');
+    msg.hidden = false;
+    var ok = ['f-name', 'f-biz', 'f-phone', 'f-email'].every(function (id) { return document.getElementById(id).value.trim(); });
+    if (!ok) { msg.textContent = 'Please fill in every field.'; return; }
+    if (!document.getElementById('f-consent').checked) { msg.textContent = 'Please tick the consent box to receive texts, or contact us by email instead.'; return; }
+    msg.textContent = 'Sending...';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('f-name').value,
+        business: document.getElementById('f-biz').value,
+        phone: document.getElementById('f-phone').value,
+        email: document.getElementById('f-email').value,
+        sms_consent: 'Yes, agreed to receive texts from AnswerAura LLC',
+        consent_time: new Date().toISOString()
+      })
+    }).then(function (r) {
+      if (r.ok) { msg.textContent = 'Thank you. We received your request and will reach out soon.'; document.getElementById('demoForm').reset(); }
+      else { msg.textContent = 'Something went wrong. Please email hello@answeraura.com.'; }
+    }).catch(function () { msg.textContent = 'Something went wrong. Please email hello@answeraura.com.'; });
+  });
+})();
+</script>
+
+
+</body>
+</html>
